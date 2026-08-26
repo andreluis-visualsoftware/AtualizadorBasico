@@ -1,0 +1,250 @@
+﻿<Window x:Class="AtualizadorBasico.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:AtualizadorBasico"
+        mc:Ignorable="d"
+        Title="Atualizador Básico - MyCommerce" Height="762" Width="900"
+        WindowStartupLocation="CenterScreen"
+        Background="#F5F5F5">
+    <Window.Resources>
+        <Color x:Key="PrimaryColor">#2196F3</Color>
+        <Color x:Key="SuccessColor">#4CAF50</Color>
+        <Color x:Key="ErrorColor">#F44336</Color>
+        <Color x:Key="WarningColor">#FF9800</Color>
+        <Color x:Key="TextPrimaryColor">#212121</Color>
+        <Color x:Key="TextSecondaryColor">#757575</Color>
+        <Color x:Key="DividerColor">#BDBDBD</Color>
+
+        <SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource PrimaryColor}"/>
+        <SolidColorBrush x:Key="SuccessBrush" Color="{StaticResource SuccessColor}"/>
+        <SolidColorBrush x:Key="ErrorBrush" Color="{StaticResource ErrorColor}"/>
+        <SolidColorBrush x:Key="WarningBrush" Color="{StaticResource WarningColor}"/>
+        <SolidColorBrush x:Key="TextPrimaryBrush" Color="{StaticResource TextPrimaryColor}"/>
+        <SolidColorBrush x:Key="TextSecondaryBrush" Color="{StaticResource TextSecondaryColor}"/>
+
+        <Style x:Key="CardStyle" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="16"/>
+            <Setter Property="Margin" Value="0,8,0,8"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#EEEEEE"/>
+        </Style>
+
+        <Style x:Key="ButtonPrimaryStyle" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource PrimaryBrush}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Padding" Value="16,10"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border  Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#1976D2"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Background" Value="#1565C0"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Background" Value="#BDBDBD"/>
+                                <Setter Property="Foreground" Value="#9E9E9E"/>
+                                <Setter Property="Cursor" Value="Arrow"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ButtonSecondaryStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{StaticResource PrimaryBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource PrimaryBrush}"/>
+            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="Padding" Value="14,8"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border  Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#F5F5F5"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Background" Value="#EEEEEE"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="BorderBrush" Value="#BDBDBD"/>
+                                <Setter Property="Foreground" Value="#9E9E9E"/>
+                                <Setter Property="Cursor" Value="Arrow"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="ProgressBar">
+            <Setter Property="Background" Value="#E0E0E0"/>
+            <Setter Property="Foreground" Value="{StaticResource PrimaryBrush}"/>
+            <Setter Property="Height" Value="8"/>
+            <Setter Property="IsIndeterminate" Value="False"/>
+        </Style>
+
+        <Style TargetType="TextBlock" x:Key="TitleStyle">
+            <Setter Property="FontSize" Value="24"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+        </Style>
+
+        <Style TargetType="TextBlock" x:Key="LabelStyle">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}"/>
+            <Setter Property="Margin" Value="0,0,0,6"/>
+        </Style>
+
+        <DataTemplate x:Key="ResultItemTemplate">
+            <Border Style="{StaticResource CardStyle}" Margin="0,4,0,4" Padding="12" Background="White">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Rectangle Width="4" Margin="0,0,12,0">
+                        <Rectangle.Fill>
+                            <MultiBinding Converter="{StaticResource StatusColorConverter}">
+                                <Binding Path="Status"/>
+                            </MultiBinding>
+                        </Rectangle.Fill>
+                    </Rectangle>
+
+                    <StackPanel Grid.Column="1">
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                            <TextBlock Text="{Binding Tabela}" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,8,0"/>
+                            <TextBlock Text="→" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,8,0"/>
+                            <TextBlock Text="{Binding Campo}" FontWeight="Medium" Foreground="{StaticResource TextPrimaryBrush}"/>
+                        </StackPanel>
+                        <TextBlock Text="{Binding Mensagem}" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </DataTemplate>
+    </Window.Resources>
+
+    <Grid Background="#F5F5F5">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="409*"/>
+            <ColumnDefinition Width="41*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="White" Padding="24" Grid.ColumnSpan="2" Margin="0,0,0,67" Grid.RowSpan="2">
+            <StackPanel>
+                <TextBlock Text="Atualizador de Banco de Dados" Style="{StaticResource TitleStyle}"/>
+                <TextBlock Text="Sincronizar campos faltantes com o schema de referência" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,8,0,0" FontSize="14"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Error Banner -->
+        <Border Grid.Row="1" Visibility="{Binding MensagemErro, Converter={StaticResource ErrorVisibilityConverter}}" Background="#FFEBEE" Padding="16" Grid.ColumnSpan="2">
+            <StackPanel>
+                <TextBlock Text="Erro" FontWeight="Bold" Foreground="{StaticResource ErrorBrush}"/>
+                <TextBlock Text="{Binding MensagemErro}" TextWrapping="Wrap" Foreground="{StaticResource ErrorBrush}" Margin="0,4,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Main Content -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="24,10,24,24" Grid.ColumnSpan="2" Margin="0,67,0,0" Grid.RowSpan="2">
+            <StackPanel>
+                <!-- Pasta Selection -->
+                <Border Style="{StaticResource CardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="Pasta de Instalação" Style="{StaticResource LabelStyle}" FontWeight="Bold"/>
+                        <TextBlock Text="Selecione a pasta que contém CONFIG.INI e Database.xml" Style="{StaticResource LabelStyle}"/>
+
+                        <Grid Margin="0,8,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <TextBox Grid.Column="0" Text="{Binding PastaSelecionada, UpdateSourceTrigger=PropertyChanged}" IsReadOnly="True"
+                                     Background="White" Foreground="{StaticResource TextPrimaryBrush}"
+                                     Padding="12,8" BorderThickness="1" BorderBrush="#CCCCCC"
+                                     Height="48" VerticalContentAlignment="Center" VerticalAlignment="Center"
+                                     HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Hidden"
+                                     Margin="0,0,8,0" FontSize="13" TextWrapping="NoWrap"/>
+                            <Button Grid.Column="1" Command="{Binding SelecionarPastaCommand}"
+                                    Content="Selecionar Pasta" Style="{StaticResource ButtonSecondaryStyle}"
+                                    Height="48" Padding="16,12"
+                                    IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBoolConverter}}"/>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Password -->
+                <Border Style="{StaticResource CardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="Senha do Banco de Dados" Style="{StaticResource LabelStyle}" FontWeight="Bold"/>
+                        <TextBlock Text="Digite a senha para conectar ao MariaDB (padrão: vssql)" Style="{StaticResource LabelStyle}"/>
+
+                        <TextBox Text="{Binding Senha, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                 Background="White" Foreground="{StaticResource TextPrimaryBrush}"
+                                 Padding="12,8" BorderThickness="1" BorderBrush="#CCCCCC"
+                                 Height="48" VerticalContentAlignment="Center" FontSize="13"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Button -->
+                <Grid Margin="0,16,0,0">
+                    <Button Command="{Binding IniciarCommand}"
+                            Content="Iniciar Atualização" Style="{StaticResource ButtonPrimaryStyle}"
+                            Height="44" FontSize="16" FontWeight="Bold"/>
+                </Grid>
+
+                <!-- Progress -->
+                <Border Style="{StaticResource CardStyle}" Margin="0,16,0,8">
+                    <StackPanel>
+                        <TextBlock Text="{Binding StatusTexto}" Style="{StaticResource LabelStyle}" FontWeight="Medium" Foreground="{StaticResource TextPrimaryBrush}"/>
+                        <ProgressBar Value="{Binding ProgressoAtual}" Maximum="{Binding ProgressoMaximo}" Height="8" Margin="0,8,0,0"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,6,0,0" HorizontalAlignment="Right">
+                            <TextBlock Text="{Binding ProgressoAtual}" Foreground="{StaticResource TextSecondaryBrush}" FontSize="12"/>
+                            <TextBlock Text=" / " Foreground="{StaticResource TextSecondaryBrush}" FontSize="12"/>
+                            <TextBlock Text="{Binding ProgressoMaximo}" Foreground="{StaticResource TextSecondaryBrush}" FontSize="12"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Results -->
+                <TextBlock Text="Resultado da Atualização" Style="{StaticResource LabelStyle}" FontWeight="Bold" Margin="0,16,0,0"/>
+                <ItemsControl ItemsSource="{Binding Resultados}" ItemTemplate="{StaticResource ResultItemTemplate}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel IsItemsHost="True"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                </ItemsControl>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>

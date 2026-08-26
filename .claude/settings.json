@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//c/programacao/MyCommerce/**)",
+      "Bash(ls \"C:\\\\programacao\\\\MyCommerce\" 2>&1)",
+      "Bash(dotnet build *)",
+      "Bash(timeout 10 dotnet run)",
+      "Bash(timeout 3 dotnet run)",
+      "Bash(tasklist)",
+      "Bash(dotnet run *)",
+      "PowerShell(Get-Process -Name \"AtualizadorBasico\" -ErrorAction SilentlyContinue)",
+      "PowerShell(Stop-Process -Force)"
+    ],
+    "additionalDirectories": [
+      "C:\\Users\\Andre\\AppData\\Local\\Temp\\AtualizadorTest"
+    ]
+  }
+}

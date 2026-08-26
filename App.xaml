@@ -1,0 +1,12 @@
+﻿<Application x:Class="AtualizadorBasico.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:AtualizadorBasico"
+             xmlns:converters="clr-namespace:AtualizadorBasico.Converters"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <converters:StatusColorConverter x:Key="StatusColorConverter"/>
+        <converters:BoolVisibilityConverter x:Key="ErrorVisibilityConverter"/>
+        <converters:InverseBoolConverter x:Key="InverseBoolConverter"/>
+    </Application.Resources>
+</Application>
